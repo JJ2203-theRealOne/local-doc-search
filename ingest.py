@@ -17,11 +17,24 @@ def ingest_docs():
     collection = client.get_or_create_collection(name=COLLECTION_NAME)
 
     files_indexed = 0
+    files_skipped = 0
+
     for filename in os.listdir(DOCS_FOLDER):
         if filename.endswith(".txt") or filename.endswith(".md"):
             filepath = os.path.join(DOCS_FOLDER, filename)
-            with open(filepath, "r", encoding="utf-8") as f:
-                text = f.read()
+
+            try:
+                with open(filepath, "r", encoding="utf-8") as f:
+                    text = f.read()
+            except Exception as e:
+                print(f"Skipped {filename}: {e}")
+                files_skipped += 1
+                continue
+
+            if not text.strip():
+                print(f"Skipped {filename}: file is empty")
+                files_skipped += 1
+                continue
 
             chunks = chunk_text(text)
             for i, chunk in enumerate(chunks):
@@ -37,7 +50,7 @@ def ingest_docs():
             print(f"Indexed: {filename} ({len(chunks)} chunks)")
             files_indexed += 1
 
-    print(f"\nDone! {files_indexed} file(s) indexed.")
+    print(f"\nDone! {files_indexed} file(s) indexed, {files_skipped} skipped.")
 
 if __name__ == "__main__":
     ingest_docs()

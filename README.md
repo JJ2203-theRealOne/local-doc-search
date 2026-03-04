@@ -22,3 +22,11 @@ python ingest.py
 
 ## Screenshot
 ![Indexing terminal output](screenshot.png)
+
+## Query UI Screenshot
+![Streamlit UI](screenshot_ui.png)
+
+## Known Limitations
+- Semantic search only - keyword search planned for v2
+- Not yet optimised for very large (1TB+) document collections
+- Hybrid keyword + RAG architecture planned for v2
